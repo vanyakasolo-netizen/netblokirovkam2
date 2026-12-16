@@ -28,6 +28,11 @@ jobs:
           cp overlay/THIRD_PARTY_NOTICES.md upstream/ || true
           cp overlay/ИНСТРУКЦИЯ.md upstream/ || true
 
+      - name: Удалить дубликаты .webp из upstream
+        run: |
+          find upstream/app/src/main/res -name 'ic_launcher.webp' -delete
+          find upstream/app/src/main/res -name 'ic_launcher_round.webp' -delete
+
       - name: Java 17
         uses: actions/setup-java@v4
         with:
