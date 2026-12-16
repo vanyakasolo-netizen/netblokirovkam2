@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="CustomView">
+        <attr name="appBg" format="color|reference" />
+        <attr name="appCardStroke" format="color|reference" />
+    </declare-styleable>
+</resources>
