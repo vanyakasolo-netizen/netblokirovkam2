@@ -17,8 +17,10 @@ jobs:
           path: overlay
 
       - name: Скачать исходный проект ByeByeDPI
+        env:
+          GIT_TERMINAL_PROMPT: "0"
         run: |
-          git clone --no-tags https://github.com/FershAn1/ByeByeDPI-Plus.git upstream
+          git clone --no-tags https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/FershAn1/ByeByeDPI-Plus.git upstream
           cd upstream
           git checkout 538453d64c563d9cc8f4c1290f861871c703dc3b
 
