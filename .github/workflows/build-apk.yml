@@ -20,7 +20,11 @@ jobs:
         env:
           GIT_TERMINAL_PROMPT: "0"
         run: |
-          git clone --no-tags https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/romanvht/ByeByeDPI.git upstream
+          git clone --no-tags --recurse-submodules https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/romanvht/ByeByeDPI.git upstream
+
+      - name: Инициализировать подмодули
+        working-directory: upstream
+        run: git submodule update --init --recursive
 
       - name: Наложить изменения
         run: |
