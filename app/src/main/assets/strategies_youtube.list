@@ -1,0 +1,60 @@
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kd --udp-ttl 0 -l {blob:active_discord} -a6 -An -Kh -V80 -Mh -s1+h -An -Kt -o1 -s1+s -d3+s -r1+sl -At,s -Kt -r1+sl -d1 -s3+s -At,s -Kt -d1 -s3+s -At,s -Kt -o1 -r1+sl -At,s -Kt -n google.com -Qr,d -l {blob:tls_google} --tls-pad 1500 -r1+sl -f-1 -t6
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kd --udp-ttl 0 -l {blob:active_discord} -a6 -An -Kh -V80 -Mh -s1+h -An -Kt -r1+sl -d1 -s3+s -At,s -Kt -d1 -s3+s -At,s -Kt -o1 -s1+s -d3+s -r1+sl
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kd --udp-ttl 0 -l {blob:active_discord} -a6 -An -Kh -V80 -Mh -s1+h -An -Kt -d1 -s3+s -At,s -Kt -r1+sl -d1 -d0+sl
+-T3 -W2:2 -Kq --udp-ttl 0 --quic-rand -l {blob:quic_google2} -a4 --quic-upgrade --udp-pad 32:1200:1300 -An -Kd --udp-ttl 0 -l {blob:active_discord} -a6 --fake-data2 {blob:quic_google2} --udp-fake2 3 -An -Kh -V80 -Mh -s1+h -An -Kt -r1+sl -d1 -d0+sl -At,r,s,c -Ls -Kt -n www.google.com -Qr,d -l {blob:tls_google} -f-1 --autottl 2:3-12 -t6 -r1+sl -s0+sl -At,r,s,c -Ls -Kt -n www.google.com -Qr,h -s0+s -f0+se --autottl 2:3-12 -t6 -At,r,s,c -Ls -Kt -o1 -r-5+se
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kd --udp-ttl 0 -l {blob:active_discord} -a6 -An -Kh -V80 -Mh -s1+h -An -Kt -r1+sl -s0+sd -s3+sd -s-1+se -At,s -Kt -d1 -s3+s -At,s -Kt -n {sni} -Qr,d -l {blob:tls_sochi_park} -f-1 --autottl 2:3-10 -t5 -d1 -d0+sl --disorder-ttl 2
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kd --udp-ttl 0 -l {blob:active_discord} -a6 -An -Kh -V80 -Mh -s1+h -An -Kt -n {sni} -Qr,h -s0+s -f0+se --autottl 2:3-10 -t5 -At,s -Kt -n {sni} -Qr,d -l {blob:tls_google} --tls-pad 1500 -f-1 --autottl 2:3-12 -t6 -r1+sl -s0+sl
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kd --udp-ttl 0 -l {blob:active_discord} -a6 -An -Kh -V80 -Mh -s1+h -An -Kt -n {sni} -Qr,d -l {blob:tls_google} --tls-pad 1500 -f-1 -t6 -r1+sl -d1 -d0+sl
+-T1.5:16384 -W0.8:2:16384 -Kq --udp-ttl 0 --quic-rand -l {blob:quic_rutube} -a5 --quic-upgrade -An -Kd --udp-ttl 0 -l {blob:active_discord} -a6 -An -Kh -V80 -Mh -s1+h -An -Kt -n {sni} -Qr,d -l {blob:tls_sferum} -f-1 --autottl 2:3-12 -t6 -d1 -d0+sl
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -r1+sl -d1 -d0+sl --disorder-ttl 2
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -r1+sl -d1 -d0+sl --disorder-ttl 3
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -d1 -d2+sd -d2+sl -d-3+se --disorder-ttl 2
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -o1 -r1+sl -s0+sl -d0+sl
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -q1 -r1+sl -s0+sl --disorder-ttl 2
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -n {sni} -Qr,d -l {blob:tls_max} -f-1 -t5 -r1+sl -s0+sl
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -n {sni} -Qr,d -l {blob:tls_max} -f-1 -t8 -r1+sl -s0+sl
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -n {sni} -Qr,d -l {blob:tls_google} -f-1 -t4 -d1 -d0+sl
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -n {sni} -Qr,d -l {blob:tls_google} -f-1 -t7 -d1 -d0+sl
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -n {sni} -Qr,d -l {blob:tls_google3} -f-1 --autottl 2:3-12 -t6 -r1+sl -s0+sd -s3+sd -s-1+se
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -n {sni} -Qr,d -l {blob:tls_sochi_park} -f-1 -t6 -o1 -r1+sl -s0+sl
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -n {sni} -Qr,d -l {blob:tls_4pda} -f-1 -t5 -d1 -d0+sl --disorder-ttl 2
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -n {sni} -Qr,d -l {blob:tls_sferum} -f-1 -t5 -s0+sd -s3+sd -s-1+se
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -r1+sl -s1 -s0+sl -o2+sl -f-1 -t6 -n {sni} -Qr,d
+-T1.5:16384 -W0.8:2:16384 -Kq --udp-ttl 0 -l {blob:quic_google2} -a4 --fake-data2 {blob:quic_google3} --udp-fake2 1 --udp-pad 32:1200:1300 -An -Kt -r1+sl -s0+sl -s-1+se
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -o1 -r-5+se -At,s -Kt -d1 -s3+s
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -d1 -d-11+se
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -d1 -d-13+se -d-8+se -d-3+se
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -d1 -d-10+se
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -d1+s -d-10+se
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -o1 -s1+s -s3+s -s6+s -s9+s -s12+s -s15+s -s20+s -s30+s -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -d1 -d3+s -s6+s -d9+s -s12+s -d15+s -s20+s -d25+s -s30+s -d35+s -r1+s -S -a1 -As -d1 -d3+s -s6+s -d9+s -s12+s -d15+s -s20+s -d25+s -s30+s -d35+s -S -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -d1 -d3+s -s6+s -d9+s -s12+s -d15+s -s20+s -d25+s -s30+s -d35+s -r1+s -S -a1 -As
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -d1 -d3+s -s6+s -d9+s -s20+s -d25+s -s30+s -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -Kt,h -H:"googlevideo.com youtube.com ytimg.com youtubei.googleapis.com" -o1 -s1+s -s3+s -s6+s -s9+s -s12+s -s15+s -s20+s -s30+s -a1 -An -Kt,h -o1 -r-5+se -a1 -At,r,s -d1 -n $SNI -Qr -f-1 -r2 -a1 -An
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -Kt,h -o1 -s1+s -s3+s -s6+s -s9+s -s12+s -s15+s -s20+s -s30+s -a1 -At,r,s -d1 -Qr -f-1 -r2 -An
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -o1 -d1 -a1 -At,r,s -s1 -d1 -s5+s -s10+s -s15+s -s20+s -r1+s -S -a1 -As -s1 -d1 -s5+s -s10+s -s15+s -s20+s -S -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -o1 -r-5+se -a1 -At,r,s,c -d1 -n $SNI -Qr -f-1 -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -Kt,h -H:"googlevideo.com youtu.be ytimg.com youtubei.googleapis.com" -d1 -s1+s -s3+s -s6+s -s9+s -s12+s -s15+s -s20+s -s30+s -a1 -An -s1 -q1 -a1 -Y -Ar -a1 -s5 -o2 -At -f-1 -r1+s -a1 -As -s1 -o1+s -s-1 -a1 -An
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -n $SNI -Qr -f-1 -r1+s -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt --fake -1 --ttl 8 --split 1+s --disorder 3+s -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -d1 -f-1 -t4 -n $SNI -Qr -r1+s -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -n $SNI -Qo -O0+s -s0+s -f0+se -t5 -r1+s -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -b 65536 -o1 -d3 -s8 -s8+s -o30+s -r26+s -T5 -a1 -At -d1 -f-1 -Qo -n $SNI -t5 -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -d1 -f-1 -Qo -n $SNI -t5 -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -s1 -f-1 -Qo -n $SNI -t3 -r1+s -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -o1 -f-1 -Qo,r -n $SNI -t6 -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -n $SNI -Qo -O0+s -d1 -s0+s -f0+se -t4 -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -d1 -f-1 -n www.??????????.com -Qr -t5 -r1+s -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -d1 -f-1 -n $SNI -n vk.com -n ya.ru -n ok.ru -Qr -t5 -r1+s -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -d1 -f-1 -n $SNI -Qr -t8 -r1+s -a1 -At,s -d1 -f-1 -n $SNI -Qr -t5 -r1+s -a1 -At,s -d1 -f-1 -n $SNI -Qr -t3 -r1+s -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -d1 -f-1 -Qo -n $SNI -t7 -a1 -At,s -d1 -f-1 -Qo -n $SNI -t4 -a1 -At,s -d1 -f-1 -Qo -n $SNI -t2 -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -W 3:1:65536 -o1 -s1+s -s3+s -s6+s -s9+s -s12+s -s15+s -s20+s -s30+s -a1 -At -d1 -f-1 -Qo -n $SNI -t5 -a1 -At -d1 -d3+s -s6+s -d9+s -s12+s -d15+s -s20+s -r1+s -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -o1 -f-5 -t5 -l :\\x00\\x01\\x00\\x00\\x21\\x12\\xa4\\x42\\x6b\\x31\\x7a\\x0e\\x44\\x92\\x15\\xc3\\x58\\xa0\\x7d\\x21 -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -f1 -f0+sm -l :\\0 -t5 -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -o1 -d0+sr -s0+se -r0+sr -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -r1:3:5+s -o1 -d3+s -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -o1 -r-5+se -a1 -At,r,s -d1 -f-1 -Qo -n $SNI -t5 -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -q1 -f-1 -Qo -n $SNI -t4 -a1
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -H:"googlevideo.com" -d1 -d3+s -s6+s -d9+s -s20+s -At -H:"googlevideo.com" -d1 -f-1 -Qo -n $SNI -t4 -An
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -Kt -H:"googlevideo.com youtube.com youtu.be ytimg.com ggpht.com youtubei.googleapis.com youtube-nocookie.com" -o1 -s1+s -s3+s -s6+s -s9+s -s12+s -s15+s -s20+s -s30+s
+-T1.5:16384 -W0.8:2:16384 -Kq --drop-quic -An -Ku -V443 --rst -An -Kt -Z -z 150 -s1 -s0+s -s0+sm -s0+se -a1
